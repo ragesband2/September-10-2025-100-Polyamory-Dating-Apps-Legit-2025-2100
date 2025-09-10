@@ -1,0 +1,352 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Polyamory Dating Apps Legit 2025-2100</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #121212;
+            color: white;
+        }
+        
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+                filter: hue-rotate(0deg) saturate(1);
+            }
+            to {
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.6);
+                filter: hue-rotate(360deg) saturate(2);
+            }
+        }
+        
+        .color-shift {
+            animation: colorShift 2s linear infinite;
+        }
+        
+        @keyframes colorShift {
+            0% { color: #ff0000; }
+            25% { color: #00ff00; }
+            50% { color: #0000ff; }
+            75% { color: #ffff00; }
+            100% { color: #ff00ff; }
+        }
+        
+        .app-row:hover {
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const App = () => {
+            const [selectedApp, setSelectedApp] = React.useState(null);
+            const [voices, setVoices] = React.useState([]);
+            const [currentVoiceIndex, setCurrentVoiceIndex] = React.useState(0);
+            
+            React.useEffect(() => {
+                // Load available voices
+                const loadVoices = () => {
+                    const synth = window.speechSynthesis;
+                    const availableVoices = synth.getVoices();
+                    setVoices(availableVoices);
+                };
+                
+                if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                    window.speechSynthesis.onvoiceschanged = loadVoices;
+                }
+                
+                loadVoices();
+            }, []);
+            
+            const speakText = (text) => {
+                if (voices.length === 0) return;
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.voice = voices[currentVoiceIndex];
+                utterance.rate = 1.2;
+                utterance.pitch = 1.1;
+                
+                window.speechSynthesis.speak(utterance);
+                
+                // Cycle through voices
+                setCurrentVoiceIndex((prevIndex) => (prevIndex + 1) % voices.length);
+            };
+            
+            const handleRowClick = (app) => {
+                setSelectedApp(app);
+                setTimeout(() => {
+                    speakText(`Welcome to ${app.name}, a polyamorous dating app from ${app.year}.`);
+                }, 500);
+            };
+            
+            const handleImageClick = (e, app) => {
+                e.stopPropagation();
+                const imageElement = e.target;
+                imageElement.classList.add('glow-effect');
+                
+                setTimeout(() => {
+                    imageElement.classList.remove('glow-effect');
+                }, 2000);
+                
+                speakText(`${app.name} features beautiful partners ready for connection.`);
+            };
+            
+            const handleTextClick = (e, app) => {
+                e.stopPropagation();
+                const textElement = e.target;
+                textElement.classList.add('color-shift');
+                
+                setTimeout(() => {
+                    textElement.classList.remove('color-shift');
+                }, 2000);
+                
+                speakText(`Experience love beyond boundaries with ${app.name}.`);
+            };
+            
+            // Sample data for polyamory dating apps
+            const appsData = [
+                {
+                    id: 1,
+                    name: "PolyLove Connect",
+                    year: "2025",
+                    link: "#",
+                    logo: "https://picsum.photos/seed/polylove1/100/100.jpg",
+                    description: "Find your perfect match among multiple partners.",
+                    images: [
+                        "https://picsum.photos/seed/partner1a/300/200.jpg",
+                        "https://picsum.photos/seed/partner1b/300/200.jpg"
+                    ]
+                },
+                {
+                    id: 2,
+                    name: "MultiHeart Match",
+                    year: "2026",
+                    link: "#",
+                    logo: "https://picsum.photos/seed/multiheart2/100/100.jpg",
+                    description: "Connect with multiple romantic interests simultaneously.",
+                    images: [
+                        "https://picsum.photos/seed/partner2a/300/200.jpg",
+                        "https://picsum.photos/seed/partner2b/300/200.jpg"
+                    ]
+                },
+                {
+                    id: 3,
+                    name: "OpenRelationship Hub",
+                    year: "2027",
+                    link: "#",
+                    logo: "https://picsum.photos/seed/openhub3/100/100.jpg",
+                    description: "Explore open relationships with transparency and trust.",
+                    images: [
+                        "https://picsum.photos/seed/partner3a/300/200.jpg",
+                        "https://picsum.photos/seed/partner3b/300/200.jpg"
+                    ]
+                },
+                {
+                    id: 4,
+                    name: "Triad Trio",
+                    year: "2028",
+                    link: "#",
+                    logo: "https://picsum.photos/seed/triad4/100/100.jpg",
+                    description: "Specialized platform for triads and group relationships.",
+                    images: [
+                        "https://picsum.photos/seed/partner4a/300/200.jpg",
+                        "https://picsum.photos/seed/partner4b/300/200.jpg"
+                    ]
+                },
+                {
+                    id: 5,
+                    name: "PolyQuest Finder",
+                    year: "2029",
+                    link: "#",
+                    logo: "https://picsum.photos/seed/polyquest5/100/100.jpg",
+                    description: "Embark on your polyamorous journey with guided matching.",
+                    images: [
+                        "https://picsum.photos/seed/partner5a/300/200.jpg",
+                        "https://picsum.photos/seed/partner5b/300/200.jpg"
+                    ]
+                },
+                {
+                    id: 6,
+                    name: "Venn Love Circles",
+                    year: "2030",
+                    link: "#",
+                    logo: "https://picsum.photos/seed/venncircles6/100/100.jpg",
+                    description: "Visualize and connect with overlapping relationship circles.",
+                    images: [
+                        "https://picsum.photos/seed/partner6a/300/200.jpg",
+                        "https://picsum.photos/seed/partner6b/300/200.jpg"
+                    ]
+                },
+                {
+                    id: 7,
+                    name: "Consent First Connect",
+                    year: "2031",
+                    link: "#",
+                    logo: "https://picsum.photos/seed/consentfirst7/100/100.jpg",
+                    description: "Prioritize consent and communication in all connections.",
+                    images: [
+                        "https://picsum.photos/seed/partner7a/300/200.jpg",
+                        "https://picsum.photos/seed/partner7b/300/200.jpg"
+                    ]
+                },
+                {
+                    id: 8,
+                    name: "PolyMatrix Network",
+                    year: "2032",
+                    link: "#",
+                    logo: "https://picsum.photos/seed/polymatrix8/100/100.jpg",
+                    description: "Complex relationship structures made simple and accessible.",
+                    images: [
+                        "https://picsum.photos/seed/partner8a/300/200.jpg",
+                        "https://picsum.photos/seed/partner8b/300/200.jpg"
+                    ]
+                },
+                {
+                    id: 9,
+                    name: "Ethical Non-Monogamy",
+                    year: "2033",
+                    link: "#",
+                    logo: "https://picsum.photos/seed/ethicalnonmono9/100/100.jpg",
+                    description: "Build meaningful connections based on ethical principles.",
+                    images: [
+                        "https://picsum.photos/seed/partner9a/300/200.jpg",
+                        "https://picsum.photos/seed/partner9b/300/200.jpg"
+                    ]
+                },
+                {
+                    id: 10,
+                    name: "Fluid Connections",
+                    year: "2034",
+                    link: "#",
+                    logo: "https://picsum.photos/seed/fluidconnections10/100/100.jpg",
+                    description: "Dynamic relationships that evolve with your needs.",
+                    images: [
+                        "https://picsum.photos/seed/partner10a/300/200.jpg",
+                        "https://picsum.photos/seed/partner10b/300/200.jpg"
+                    ]
+                }
+            ];
+            
+            return (
+                <div className="container mx-auto px-4 py-8">
+                    <h1 className="text-4xl font-bold mb-8 text-center">100 Polyamory Dating Apps Legit 2025-2100</h1>
+                    
+                    <div className="overflow-x-auto">
+                        <table className="min-w-full bg-gray-900 rounded-lg overflow-hidden">
+                            <thead>
+                                <tr className="bg-gray-800 text-left">
+                                    <th className="py-3 px-4">Logo</th>
+                                    <th className="py-3 px-4">App Name</th>
+                                    <th className="py-3 px-4">Year</th>
+                                    <th className="py-3 px-4">Description</th>
+                                    <th className="py-3 px-4">Link</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {appsData.map((app) => (
+                                    <tr 
+                                        key={app.id}
+                                        className="app-row border-b border-gray-700 hover:bg-gray-800 cursor-pointer"
+                                        onClick={() => handleRowClick(app)}
+                                    >
+                                        <td className="py-3 px-4">
+                                            <img src={app.logo} alt={`${app.name} Logo`} className="w-12 h-12 object-cover rounded" />
+                                        </td>
+                                        <td className="py-3 px-4 font-medium">{app.name}</td>
+                                        <td className="py-3 px-4">{app.year}</td>
+                                        <td className="py-3 px-4">{app.description}</td>
+                                        <td className="py-3 px-4">
+                                            <a href={app.link} className="text-blue-400 hover:text-blue-300" target="_blank" rel="noopener noreferrer">
+                                                Download Now
+                                            </a>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    {/* Modal for displaying app details */}
+                    {selectedApp && (
+                        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50">
+                            <div className="bg-gray-900 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                                <div className="p-6">
+                                    <div className="flex justify-between items-start mb-4">
+                                        <h2 className="text-2xl font-bold">{selectedApp.name}</h2>
+                                        <button 
+                                            onClick={() => setSelectedApp(null)}
+                                            className="text-gray-400 hover:text-white text-xl"
+                                        >
+                                            ×
+                                        </button>
+                                    </div>
+                                    
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <img 
+                                                src={selectedApp.logo} 
+                                                alt={`${selectedApp.name} Logo`} 
+                                                className="w-32 h-32 object-cover rounded-lg mb-4"
+                                            />
+                                            <p className="mb-4">{selectedApp.description}</p>
+                                            <a 
+                                                href={selectedApp.link} 
+                                                className="inline-block bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded"
+                                                target="_blank" 
+                                                rel="noopener noreferrer"
+                                                onClick={(e) => handleTextClick(e, selectedApp)}
+                                            >
+                                                Visit App Store
+                                            </a>
+                                        </div>
+                                        
+                                        <div>
+                                            <h3 className="text-xl font-semibold mb-3">Featured Partners</h3>
+                                            <div className="space-y-3">
+                                                {selectedApp.images.map((img, index) => (
+                                                    <div key={index} className="image-container">
+                                                        <img 
+                                                            src={img} 
+                                                            alt={`Partner ${index + 1}`} 
+                                                            className="rounded-lg shadow-md"
+                                                            onClick={(e) => handleImageClick(e, selectedApp)}
+                                                        />
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+        
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
